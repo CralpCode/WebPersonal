@@ -29,7 +29,11 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       meta: [
-        { name: 'google-site-verification', content: 'googlecf253da01e2936cf' }
+        { name: 'google-site-verification', content: 'googlecf253da01e2936cf' },
+        { 
+          'http-equiv': 'Content-Security-Policy', 
+          content: "default-src 'self'; img-src 'self' data: https://images.unsplash.com https://source.unsplash.com https://i.pinimg.com https://raw.githubusercontent.com https://cralpcode.github.io; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline';" 
+        }
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.ico' }

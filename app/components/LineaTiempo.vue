@@ -407,11 +407,7 @@ const timelineItems: TimelineItem[] = [
 const areaOptions = ['Relevantes', 'Todos', 'Fullstack', 'Backend', 'Frontend', 'Hardware'] as const
 type AreaFilter = typeof areaOptions[number]
 
-const originOptions = ['Todos', 'Personal', 'Universidad'] as const
-type OriginFilter = typeof originOptions[number]
-
 const activeArea = ref<AreaFilter>('Relevantes')
-const activeOrigin = ref<OriginFilter>('Todos')
 const activeTech = ref<string>('Todas')
 const searchQuery = ref('')
 const isTechDropdownOpen = ref(false)
@@ -454,14 +450,14 @@ const filteredTimeline = computed(() => {
       ...item,
       projects: item.projects.filter((project) => {
         const matchesArea = activeArea.value === 'Todos' || project.categories.includes(activeArea.value)
-        const matchesOrigin = activeOrigin.value === 'Todos' || project.categories.includes(activeOrigin.value)
         const matchesTech = activeTech.value === 'Todas' || project.technologies.includes(activeTech.value)
         const matchesSearch = !query
           || project.label.toLowerCase().includes(query)
           || project.description.toLowerCase().includes(query)
           || project.technologies.some(t => t.toLowerCase().includes(query))
+          || project.categories.some(c => c.toLowerCase().includes(query))
 
-        return matchesArea && matchesOrigin && matchesTech && matchesSearch
+        return matchesArea && matchesTech && matchesSearch
       })
     }))
     .filter(item => item.projects.length > 0)
@@ -473,7 +469,6 @@ const totalVisibleProjects = computed(() =>
 
 const hasActiveFilters = computed(() =>
   activeArea.value !== 'Relevantes'
-  || activeOrigin.value !== 'Todos'
   || activeTech.value !== 'Todas'
   || searchQuery.value.trim().length > 0
 )
@@ -489,14 +484,6 @@ const selectArea = (area: AreaFilter) => {
   collapsedYears.value = {}
 }
 
-const selectOrigin = (origin: OriginFilter) => {
-  activeOrigin.value = origin
-  if (origin !== 'Todos' && activeArea.value === 'Relevantes') {
-    activeArea.value = 'Todos'
-  }
-  collapsedYears.value = {}
-}
-
 const selectTech = (tech: string) => {
   activeTech.value = tech
   isTechDropdownOpen.value = false
@@ -508,7 +495,6 @@ const selectTech = (tech: string) => {
 
 const resetFilters = () => {
   activeArea.value = 'Todos'
-  activeOrigin.value = 'Todos'
   activeTech.value = 'Todas'
   searchQuery.value = ''
   collapsedYears.value = {}
@@ -552,12 +538,12 @@ const getImageUrl = (path: string) => {
         </button>
       </div>
 
-      <!-- Barra combinada: búsqueda + origen + tecnología -->
-      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 max-w-4xl mx-auto">
+      <!-- Barra compacta: búsqueda + tecnología -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-2xl mx-auto">
         <div class="relative flex-1 min-w-0">
           <UInput
             v-model="searchQuery"
-            placeholder="Buscar proyecto o tecnología..."
+            placeholder="Buscar proyecto, tecnología o tipo..."
             icon="i-lucide-search"
             class="w-full"
           >
@@ -577,28 +563,8 @@ const getImageUrl = (path: string) => {
           </UInput>
         </div>
 
-        <!-- Filtro de origen -->
-        <div
-          role="group"
-          aria-label="Filtrar por origen"
-          class="inline-flex items-center justify-center rounded-xl border border-gray-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-900/80 p-1 shrink-0"
-        >
-          <button
-            v-for="origin in originOptions"
-            :key="origin"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer"
-            :class="activeOrigin === origin
-              ? 'bg-green-500/15 text-green-600 dark:text-green-400'
-              : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'"
-            @click="selectOrigin(origin)"
-          >
-            {{ origin }}
-          </button>
-        </div>
-
         <!-- Selector de tecnología -->
-        <div class="relative md:w-56 z-30 shrink-0">
+        <div class="relative sm:w-56 z-30 shrink-0">
           <button
             id="tech-menu-button"
             type="button"

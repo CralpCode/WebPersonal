@@ -46,24 +46,6 @@ const timelineItems: TimelineItem[] = [
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx']
       },
       {
-        label: 'Sistema de Restaurantes (Admin & Ops)',
-        icon: 'i-lucide-utensils',
-        description: 'Plataforma grupal multi-app para control administrativo y operaciones de restaurantes con Angular, Spring Boot, seguridad OAuth2/JWT, Flyway y MySQL.',
-        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop',
-        to: 'https://github.com/DiegoMaldonado19/restaurante-backend',
-        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'MySQL'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'MySQL']
-      },
-      {
-        label: 'Fitness App — Gimnasio (En Grupo)',
-        icon: 'i-lucide-heart-pulse',
-        description: 'Sistema grupal de gestión de gimnasio con arquitectura monolito modular en Spring Boot, PostgreSQL, autenticación JWT con doble factor (2FA) y Swagger/OpenAPI.',
-        image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
-        to: 'https://github.com/DiegoMaldonado19/ayd-practica1-backend',
-        technologies: ['TypeScript', 'Java', 'SpringBoot', 'PostgreSQL'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL']
-      },
-      {
         label: 'Sistema de Gestión para Gimnasios',
         icon: 'i-lucide-dumbbell',
         description: 'Plataforma multisucursal Fullstack: Angular 21 con Signals, API REST en Java 21 + Spring Boot, MariaDB 11, Nginx y Docker en AWS EC2.',

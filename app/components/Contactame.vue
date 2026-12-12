@@ -75,6 +75,12 @@ onMounted(() => {
   loadTurnstileScript()
 })
 
+watch(turnstileContainer, (el) => {
+  if (el && window.turnstile && !turnstileWidgetId) {
+    renderTurnstile()
+  }
+})
+
 onUnmounted(() => {
   if (cooldownInterval) {
     clearInterval(cooldownInterval)
@@ -278,11 +284,9 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
             />
           </UFormField>
 
-          <ClientOnly>
-            <div class="flex justify-center pt-1">
-              <div ref="turnstileContainer" />
-            </div>
-          </ClientOnly>
+          <div class="flex justify-center pt-1 min-h-[65px]">
+            <div ref="turnstileContainer" />
+          </div>
 
           <div class="pt-2">
             <UButton

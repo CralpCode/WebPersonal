@@ -51,7 +51,7 @@ export default defineNuxtConfig({
             'base-uri \'self\'',
             'object-src \'none\'',
             'form-action \'self\'',
-            'connect-src \'self\'',
+            'connect-src \'self\' https://challenges.cloudflare.com',
             'frame-src https://challenges.cloudflare.com',
             'img-src \'self\' data: blob: https://images.unsplash.com https://i.pinimg.com https://raw.githubusercontent.com https://cralpcode.github.io https://avatars.githubusercontent.com',
             'font-src \'self\' data: https://fonts.gstatic.com',

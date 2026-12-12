@@ -177,7 +177,8 @@ async function onSubmit(_event: FormSubmitEvent<Schema>) {
 
     startCooldown()
   } catch (err: unknown) {
-    const serverMessage = (err as { data?: { error?: string } })?.data?.error
+    const rawError = (err as { data?: { error?: unknown } })?.data?.error
+    const serverMessage = typeof rawError === 'string' ? rawError : undefined
     toast.add({
       title: 'Error',
       description: serverMessage || 'Hubo un problema al enviar el mensaje. Inténtalo más tarde.',

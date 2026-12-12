@@ -25,13 +25,13 @@ const timelineItems: TimelineItem[] = [
     date: '2026',
     title: 'Arquitectura Empresarial, NASA Space Apps, IoT, Grafos & Compiladores',
     icon: 'i-lucide-cpu',
-    description: 'Hackathon NASA Space Apps, sistemas empresariales en equipo, analítica con grafos, IoT con IA y compiladores con ANTLR4.',
+    description: 'Hackathon NASA Space Apps, sistemas empresariales en equipo, bases de datos distribuidas/grafos, IoT con IA y compiladores con ANTLR4.',
     projects: [
       {
         label: 'SpaceScan — NASA Space Apps 2026',
         icon: 'i-lucide-rocket',
         description: 'Proyecto grupal para NASA Space Apps Challenge 2026: monitoreo clínico 100% offline para tripulaciones espaciales con FastAPI, Nuxt 4, Vue 3 y Docker.',
-        image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop',
+        image: '/images/SpaceScan2026.webp',
         to: 'https://github.com/willor16/wakax-nasa-challenge-2026',
         technologies: ['Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Python', 'FastAPI', 'Docker'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Personal', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Python', 'FastAPI', 'Docker']
@@ -40,13 +40,31 @@ const timelineItems: TimelineItem[] = [
         label: 'Inspección de Puentes (Ingeniería Civil)',
         icon: 'i-lucide-building-2',
         description: 'Plataforma grupal Fullstack PWA/offline para inspección estructural de puentes, detección automática de daños críticos y revisión académica con Angular, Spring Boot y PostgreSQL.',
-        image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=800&auto=format&fit=crop',
+        image: '/images/Puentes2026.webp',
         to: 'https://github.com/DiegoMaldonado19/pf-puentes-backend',
         technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx']
       },
       {
-        label: 'Sistema de Gestión para Gimnasios',
+        label: 'Sistema de Gestión de Restaurante (En Grupo)',
+        icon: 'i-lucide-utensils',
+        description: 'Monorepo Angular 21 (admin y operación: salón, comandas y caja) integrado con API REST en Spring Boot, PostgreSQL, JWT, RBAC, Flyway, SMTP y Swagger/OpenAPI.',
+        image: '/images/Restaurante2026.webp',
+        to: 'https://github.com/Proyecto1ayd12026/Backend_Proyecto1ayd1',
+        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL']
+      },
+      {
+        label: 'Sistema de Gimnasio AyD1 (En Grupo)',
+        icon: 'i-lucide-heart-pulse',
+        description: 'Aplicación Fullstack en equipo para administración de gimnasio desarrollada con backend en NestJS + TypeScript y frontend en Angular 21.',
+        image: '/images/GymAyD1_2026.webp',
+        to: 'https://github.com/practica1AyD12026/backend_PracticaAYD1',
+        technologies: ['Angular', 'TypeScript', 'NestJS', 'NodeJS'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'NestJS', 'NodeJS']
+      },
+      {
+        label: 'Sistema de Gestión para Gimnasios (Teo 1)',
         icon: 'i-lucide-dumbbell',
         description: 'Plataforma multisucursal Fullstack: Angular 21 con Signals, API REST en Java 21 + Spring Boot, MariaDB 11, Nginx y Docker en AWS EC2.',
         image: '/images/GymTeo1.webp',
@@ -58,16 +76,25 @@ const timelineItems: TimelineItem[] = [
         label: 'Analítica y Grafos USAC (Bases 2)',
         icon: 'i-lucide-network',
         description: 'Plataforma Fullstack con ingesta ETL, almacenamiento documental en MongoDB, exploración de grafos en Neo4j y frontend en Vue 3 + Vite.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
+        image: '/images/Bases2Grafos2026.webp',
         to: 'https://github.com/117CarlosCoder/Bases_2_Proyecto_Final',
         technologies: ['Vue', 'TypeScript', 'NodeJS', 'MongoDB', 'Neo4j', 'Docker'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Vue', 'TypeScript', 'NodeJS', 'MongoDB', 'Neo4j', 'Docker']
       },
       {
+        label: 'BD Distribuida & Alta Disponibilidad (En Grupo)',
+        icon: 'i-lucide-database',
+        description: 'Arquitectura de base de datos distribuida con replicación, alta disponibilidad y tolerancia a fallos para Bases de Datos 2.',
+        image: '/images/Bases2Distribuida2026.webp',
+        to: 'https://github.com/ByFer12/proyecto1-bd2',
+        technologies: ['Python', 'Docker', 'PostgreSQL'],
+        categories: ['Relevantes', 'Backend', 'Universidad', 'Python', 'Docker', 'PostgreSQL']
+      },
+      {
         label: 'SpiroScan IoT (Feria Tecnológica 2026)',
         icon: 'i-lucide-activity',
         description: 'Sistema IoT para monitoreo respiratorio con ESP32, gateway Bluetooth en Python, backend con motor de IA en Docker y app móvil en React Native.',
-        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
+        image: '/images/SpiroScan2026.webp',
         to: 'https://github.com/CralpCode/FeriaTecnologica2026',
         technologies: ['React Native', 'TypeScript', 'Python', 'ESP32', 'Docker'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Hardware', 'Universidad', 'React Native', 'TypeScript', 'Python', 'Docker']
@@ -76,7 +103,7 @@ const timelineItems: TimelineItem[] = [
         label: 'Compilador ANTLR4 (Compiladores 2)',
         icon: 'i-lucide-file-code',
         description: 'Compilador e intérprete en Java con ANTLR4, análisis léxico/sintáctico/semántico, AST con Graphviz, interfaz Swing (FlatLaf) y pruebas JUnit 5.',
-        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
+        image: '/images/Compiladores2_2026.webp',
         to: 'https://github.com/117CarlosCoder/Compiladores-2',
         technologies: ['Java', 'ANTLR4', 'Swing', 'Maven'],
         categories: ['Relevantes', 'Backend', 'Universidad', 'Java', 'ANTLR4']
@@ -85,7 +112,7 @@ const timelineItems: TimelineItem[] = [
         label: 'App Método de la Secante',
         icon: 'i-lucide-calculator',
         description: 'Aplicación web interactiva para el cálculo y visualización paso a paso de raíces numéricas mediante el método de la secante.',
-        image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop',
+        image: '/images/MetodoSecante2026.webp',
         to: 'https://github.com/CralpCode/AppMetodoSecante',
         technologies: ['React', 'TypeScript', 'Vite'],
         categories: ['Relevantes', 'Frontend', 'React', 'TypeScript', 'Vite', 'Universidad']
@@ -94,7 +121,7 @@ const timelineItems: TimelineItem[] = [
         label: 'Portafolio CralpCode (Nuxt 4 + Cloudflare)',
         icon: 'i-lucide-globe',
         description: 'Portafolio personal en Nuxt 4, Vue 3 y Tailwind CSS con optimización WebP, CSP endurecida y formulario serverless en Cloudflare Workers + Turnstile.',
-        image: '/images/portafolio1.webp',
+        image: '/images/WebPersonal2026.webp',
         to: 'https://github.com/CralpCode/WebPersonal',
         technologies: ['Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare', 'Personal']
@@ -103,7 +130,7 @@ const timelineItems: TimelineItem[] = [
         label: 'Plataforma de Estudio Redes 2',
         icon: 'i-lucide-book-open',
         description: 'Portal interactivo de estudio de Redes de Computadoras con temario por módulos, diapositivas y ejercicios prácticos en Vue y JavaScript.',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop',
+        image: '/images/Redes2Estudio2026.webp',
         to: 'https://github.com/CralpCode/Redes-2-Estudio',
         technologies: ['Vue', 'JavaScript', 'HTML', 'CSS'],
         categories: ['Frontend', 'Vue', 'JavaScript', 'Universidad']
@@ -182,7 +209,7 @@ const timelineItems: TimelineItem[] = [
         label: 'Arduino Python Controller',
         icon: 'i-lucide-remote-control',
         description: 'Automatización de sistemas Linux y Windows mediante control IR y scripts de Python vinculados a Arduino.',
-        image: 'https://images.unsplash.com/photo-1553406830-ef2513450d76?q=80&w=800&auto=format&fit=crop',
+        image: '/images/ArduinoPython.webp',
         to: 'https://github.com/117CarlosCoder/ArduinoPython',
         technologies: ['Python', 'Arduino', 'Linux', 'Bash'],
         categories: ['Relevantes', 'Hardware', 'Universidad', 'Python', 'Arduino', 'Linux', 'Bash']

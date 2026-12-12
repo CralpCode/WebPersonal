@@ -81,19 +81,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { prerender: true },
-    '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/icons/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-    '/**': {
-      headers: {
-        'cache-control': 'public, max-age=3600',
-        'x-content-type-options': 'nosniff',
-        'x-frame-options': 'DENY',
-        'referrer-policy': 'strict-origin-when-cross-origin',
-        'permissions-policy': 'camera=(), microphone=(), geolocation=()'
-      }
-    }
+    '/': { prerender: true }
   },
 
   sourcemap: {

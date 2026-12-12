@@ -23,10 +23,46 @@ interface TimelineItem {
 const timelineItems: TimelineItem[] = [
   {
     date: '2026',
-    title: 'Arquitectura Empresarial, IoT, Grafos & Compiladores',
+    title: 'Arquitectura Empresarial, NASA Space Apps, IoT, Grafos & Compiladores',
     icon: 'i-lucide-cpu',
-    description: 'Sistemas multisucursal en producción, analítica con grafos, IoT con IA y compiladores con ANTLR4.',
+    description: 'Hackathon NASA Space Apps, sistemas empresariales en equipo, analítica con grafos, IoT con IA y compiladores con ANTLR4.',
     projects: [
+      {
+        label: 'SpaceScan — NASA Space Apps 2026',
+        icon: 'i-lucide-rocket',
+        description: 'Proyecto grupal para NASA Space Apps Challenge 2026: monitoreo clínico 100% offline para tripulaciones espaciales con FastAPI, Nuxt 4, Vue 3 y Docker.',
+        image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/willor16/wakax-nasa-challenge-2026',
+        technologies: ['Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Python', 'FastAPI', 'Docker'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Personal', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Python', 'FastAPI', 'Docker']
+      },
+      {
+        label: 'Inspección de Puentes (Ingeniería Civil)',
+        icon: 'i-lucide-building-2',
+        description: 'Plataforma grupal Fullstack PWA/offline para inspección estructural de puentes, detección automática de daños críticos y revisión académica con Angular, Spring Boot y PostgreSQL.',
+        image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/DiegoMaldonado19/pf-puentes-backend',
+        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx']
+      },
+      {
+        label: 'Sistema de Restaurantes (Admin & Ops)',
+        icon: 'i-lucide-utensils',
+        description: 'Plataforma grupal multi-app para control administrativo y operaciones de restaurantes con Angular, Spring Boot, seguridad OAuth2/JWT, Flyway y MySQL.',
+        image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/DiegoMaldonado19/restaurante-backend',
+        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'MySQL'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'MySQL']
+      },
+      {
+        label: 'Fitness App — Gimnasio (En Grupo)',
+        icon: 'i-lucide-heart-pulse',
+        description: 'Sistema grupal de gestión de gimnasio con arquitectura monolito modular en Spring Boot, PostgreSQL, autenticación JWT con doble factor (2FA) y Swagger/OpenAPI.',
+        image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/DiegoMaldonado19/ayd-practica1-backend',
+        technologies: ['TypeScript', 'Java', 'SpringBoot', 'PostgreSQL'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL']
+      },
       {
         label: 'Sistema de Gestión para Gimnasios',
         icon: 'i-lucide-dumbbell',

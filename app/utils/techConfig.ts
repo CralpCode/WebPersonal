@@ -75,6 +75,7 @@ export const techConfig: Record<string, Tech> = {
   'ANTLR4': { icon: 'i-lucide-git-branch', class: 'bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 ring-purple-500/20' },
   'React Native': { icon: 'i-simple-icons-react', class: 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 ring-cyan-500/20' },
   'ESP32': { icon: 'i-simple-icons-espressif', class: 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 ring-red-500/20' },
-  'Cloudflare': { icon: 'i-simple-icons-cloudflare', class: 'bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 ring-orange-500/20' }
+  'Cloudflare': { icon: 'i-simple-icons-cloudflare', class: 'bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 ring-orange-500/20' },
+  'FastAPI': { icon: 'i-simple-icons-fastapi', class: 'bg-teal-50 dark:bg-teal-500/10 text-teal-600 dark:text-teal-400 ring-teal-500/20' }
 
 }

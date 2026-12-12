@@ -70,7 +70,7 @@ const timelineItems: TimelineItem[] = [
         image: '/images/Bases2Distribuida2026.webp',
         to: 'https://github.com/ByFer12/proyecto1-bd2',
         technologies: ['Python', 'Docker', 'PostgreSQL'],
-        categories: ['Relevantes', 'Backend', 'Universidad', 'Python', 'Docker', 'PostgreSQL']
+        categories: ['Backend', 'Universidad', 'Python', 'Docker', 'PostgreSQL']
       },
       {
         label: 'SpiroScan IoT (Feria Tecnológica 2026)',
@@ -79,7 +79,7 @@ const timelineItems: TimelineItem[] = [
         image: '/images/SpiroScan2026.webp',
         to: 'https://github.com/CralpCode/FeriaTecnologica2026',
         technologies: ['React Native', 'TypeScript', 'Python', 'ESP32', 'Docker'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Hardware', 'Universidad', 'React Native', 'TypeScript', 'Python', 'Docker']
+        categories: ['Fullstack', 'Frontend', 'Backend', 'Hardware', 'Universidad', 'React Native', 'TypeScript', 'Python', 'Docker']
       },
       {
         label: 'Compilador ANTLR4 (Compiladores 2)',
@@ -88,7 +88,7 @@ const timelineItems: TimelineItem[] = [
         image: '/images/Compiladores2_2026.webp',
         to: 'https://github.com/117CarlosCoder/Compiladores-2',
         technologies: ['Java', 'ANTLR4', 'Swing', 'Maven'],
-        categories: ['Relevantes', 'Backend', 'Universidad', 'Java', 'ANTLR4']
+        categories: ['Backend', 'Universidad', 'Java', 'ANTLR4']
       },
       {
         label: 'App Método de la Secante',
@@ -97,7 +97,7 @@ const timelineItems: TimelineItem[] = [
         image: '/images/MetodoSecante2026.webp',
         to: 'https://github.com/CralpCode/AppMetodoSecante',
         technologies: ['React', 'TypeScript', 'Vite'],
-        categories: ['Relevantes', 'Frontend', 'React', 'TypeScript', 'Vite', 'Universidad']
+        categories: ['Frontend', 'React', 'TypeScript', 'Vite', 'Universidad']
       },
       {
         label: 'Portafolio CralpCode (Nuxt 4 + Cloudflare)',
@@ -106,7 +106,7 @@ const timelineItems: TimelineItem[] = [
         image: '/images/WebPersonal2026.webp',
         to: 'https://github.com/CralpCode/WebPersonal',
         technologies: ['Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare', 'Personal']
+        categories: ['Fullstack', 'Frontend', 'Backend', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare', 'Personal']
       },
       {
         label: 'Plataforma de Estudio Redes 2',
@@ -404,7 +404,7 @@ const timelineItems: TimelineItem[] = [
   }
 ]
 
-const areaOptions = ['Relevantes', 'Todos', 'Fullstack', 'Backend', 'Frontend', 'Hardware'] as const
+const areaOptions = ['Relevantes', 'Todos', 'Fullstack', 'Backend', 'Frontend', 'Hardware', 'Personal', 'Universidad'] as const
 type AreaFilter = typeof areaOptions[number]
 
 const activeArea = ref<AreaFilter>('Relevantes')

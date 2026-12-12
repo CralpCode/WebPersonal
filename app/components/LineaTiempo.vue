@@ -33,7 +33,7 @@ const timelineItems: TimelineItem[] = [
         description: 'Aplicación de notas simples con autenticación JWT y despliegue contenerizado.',
         image: '/images/Notas.webp',
         to: 'https://github.com/CralpCode/AppNotasFullStack',
-        technologies: ['Vue', 'NestJS', 'Docker', 'Nginx', 'MySQL'],
+        technologies: ['Vue', 'NestJS', 'TypeScript', 'Docker', 'Nginx', 'MySQL'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Docker', 'MySQL', 'NestJS', 'Vue', 'TypeScript', 'Personal']
       },
       {
@@ -42,7 +42,7 @@ const timelineItems: TimelineItem[] = [
         description: 'Prueba técnica para un E-Commerce sencilla, listar productos.',
         image: '/images/PruebaTecnica.webp',
         to: 'https://github.com/cralpcode/pruebatecnica-frontend',
-        technologies: ['Vue', 'Vuetify', 'NestJS', 'TypeScript'],
+        technologies: ['Vue', 'Vuetify', 'NestJS', 'TypeScript', 'MySQL'],
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'NestJS', 'Vue', 'TypeScript', 'MySQL', 'Personal']
       },
       {
@@ -60,8 +60,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Dashboard visual para la lectura de sensores climáticos en tiempo real.',
         image: '/images/CajaMeteorologica.webp',
         to: 'https://github.com/117CarlosCoder/Pagina-Caja-Metorologica-Arqui-2',
-        technologies: ['HTML', 'CSS'],
-        categories: ['Frontend', 'Universidad', 'Hardware']
+        technologies: ['JavaScript', 'HTML', 'CSS'],
+        categories: ['Frontend', 'JavaScript', 'Universidad', 'Hardware']
       }
     ]
   },
@@ -77,8 +77,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Plataforma Fullstack. Frontend SPA en Angular consumiendo API REST pura en Java con Servlets.',
         image: '/images/Empleos.webp',
         to: 'https://github.com/117CarlosCoder/Proyecto_Final',
-        technologies: ['Angular', 'Java', 'Servlets', 'MySQL'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'Java', 'MySQL']
+        technologies: ['Angular', 'TypeScript', 'Java', 'Servlets', 'MySQL'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'MySQL']
       },
       {
         label: 'GraFiles',
@@ -86,8 +86,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Sistema Empresarial Fullstack manejador de archivos en la nube con Vue y Spring Boot.',
         image: '/images/GraFiles.webp',
         to: 'https://github.com/117CarlosCoder/Proyecto_Final_GraFiles',
-        technologies: ['Vue', 'SpringBoot', 'Docker', 'MongoDB'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Vue', 'SpringBoot', 'TypeScript', 'Docker', 'MongoDB']
+        technologies: ['Vue', 'TypeScript', 'SpringBoot', 'Java', 'Docker', 'MongoDB'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Vue', 'SpringBoot', 'Java', 'TypeScript', 'Docker', 'MongoDB']
       },
       {
         label: 'Arduino Python Controller',
@@ -113,8 +113,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Sistema de gestión de inventario con lógica de negocio compleja en base de datos (Triggers, Funciones, Procedimientos).',
         image: '/images/SucursalVideoJuegos.webp',
         to: 'https://github.com/117CarlosCoder/Aplicacion_web_Archivos',
-        technologies: ['SpringBoot', 'Vue', 'PostgreSQL'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'SpringBoot', 'TypeScript', 'Vue', 'PostgreSQL']
+        technologies: ['SpringBoot', 'Java', 'Vue', 'TypeScript', 'PostgreSQL'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'SpringBoot', 'Java', 'TypeScript', 'Vue', 'PostgreSQL']
       }
     ]
   },
@@ -210,8 +210,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Sistema de chat con persistencia NoSQL.',
         image: '/images/ChatMongo.webp',
         to: 'https://github.com/CralpCode/Tarea-6-Chat-MongoDB',
-        technologies: ['NodeJS', 'Express', 'MongoDB', 'Jest'],
-        categories: ['Relevantes', 'Backend', 'NodeJS', 'Express', 'MongoDB', 'Jest', 'Personal']
+        technologies: ['React', 'JavaScript', 'NodeJS', 'Express', 'MongoDB', 'Jest'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'React', 'JavaScript', 'NodeJS', 'Express', 'MongoDB', 'Jest', 'Personal']
       },
       {
         label: 'Servicio API REST',
@@ -219,8 +219,8 @@ const timelineItems: TimelineItem[] = [
         description: 'Backend fundamental para operaciones CRUD con Express.',
         image: '/images/API.webp',
         to: 'https://github.com/CralpCode/Tarea-5-API-REST',
-        technologies: ['NodeJS', 'Express'],
-        categories: ['Backend', 'NodeJS', 'Express', 'Personal']
+        technologies: ['JavaScript', 'NodeJS', 'Express'],
+        categories: ['Backend', 'JavaScript', 'NodeJS', 'Express', 'Personal']
       },
       {
         label: 'Calculadora Web',

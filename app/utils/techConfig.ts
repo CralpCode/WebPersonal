@@ -69,6 +69,12 @@ export const techConfig: Record<string, Tech> = {
   'Arquitectura': { icon: 'i-lucide-layers', class: 'bg-yellow-50 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 ring-yellow-500/20' },
   'Spring MVC': { icon: 'i-simple-icons-spring', class: 'bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 ring-green-500/20' },
   'API REST': { icon: 'i-lucide-network', class: 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 ring-red-500/20' },
-  'JPA/Hibernate': { icon: 'i-simple-icons-hibernate', class: 'bg-yellow-50 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 ring-yellow-500/20' }
+  'JPA/Hibernate': { icon: 'i-simple-icons-hibernate', class: 'bg-yellow-50 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 ring-yellow-500/20' },
+  'MariaDB': { icon: 'i-simple-icons-mariadb', class: 'bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 ring-sky-500/20' },
+  'Neo4j': { icon: 'i-simple-icons-neo4j', class: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 ring-blue-500/20' },
+  'ANTLR4': { icon: 'i-lucide-git-branch', class: 'bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 ring-purple-500/20' },
+  'React Native': { icon: 'i-simple-icons-react', class: 'bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 ring-cyan-500/20' },
+  'ESP32': { icon: 'i-simple-icons-espressif', class: 'bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 ring-red-500/20' },
+  'Cloudflare': { icon: 'i-simple-icons-cloudflare', class: 'bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 ring-orange-500/20' }
 
 }

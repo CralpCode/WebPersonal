@@ -22,6 +22,77 @@ interface TimelineItem {
 
 const timelineItems: TimelineItem[] = [
   {
+    date: '2026',
+    title: 'Arquitectura Empresarial, IoT, Grafos & Compiladores',
+    icon: 'i-lucide-cpu',
+    description: 'Sistemas multisucursal en producción, analítica con grafos, IoT con IA y compiladores con ANTLR4.',
+    projects: [
+      {
+        label: 'Sistema de Gestión para Gimnasios',
+        icon: 'i-lucide-dumbbell',
+        description: 'Plataforma multisucursal Fullstack: Angular 21 con Signals, API REST en Java 21 + Spring Boot, MariaDB 11, Nginx y Docker en AWS EC2.',
+        image: '/images/GymTeo1.webp',
+        to: 'https://github.com/117CarlosCoder/Backend_Gym_Teo1',
+        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'MariaDB', 'Docker', 'Nginx'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'MariaDB', 'Docker', 'Nginx']
+      },
+      {
+        label: 'Analítica y Grafos USAC (Bases 2)',
+        icon: 'i-lucide-network',
+        description: 'Plataforma Fullstack con ingesta ETL, almacenamiento documental en MongoDB, exploración de grafos en Neo4j y frontend en Vue 3 + Vite.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/117CarlosCoder/Bases_2_Proyecto_Final',
+        technologies: ['Vue', 'TypeScript', 'NodeJS', 'MongoDB', 'Neo4j', 'Docker'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Vue', 'TypeScript', 'NodeJS', 'MongoDB', 'Neo4j', 'Docker']
+      },
+      {
+        label: 'SpiroScan IoT (Feria Tecnológica 2026)',
+        icon: 'i-lucide-activity',
+        description: 'Sistema IoT para monitoreo respiratorio con ESP32, gateway Bluetooth en Python, backend con motor de IA en Docker y app móvil en React Native.',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/CralpCode/FeriaTecnologica2026',
+        technologies: ['React Native', 'TypeScript', 'Python', 'ESP32', 'Docker'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Hardware', 'Universidad', 'React Native', 'TypeScript', 'Python', 'Docker']
+      },
+      {
+        label: 'Compilador ANTLR4 (Compiladores 2)',
+        icon: 'i-lucide-file-code',
+        description: 'Compilador e intérprete en Java con ANTLR4, análisis léxico/sintáctico/semántico, AST con Graphviz, interfaz Swing (FlatLaf) y pruebas JUnit 5.',
+        image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/117CarlosCoder/Compiladores-2',
+        technologies: ['Java', 'ANTLR4', 'Swing', 'Maven'],
+        categories: ['Relevantes', 'Backend', 'Universidad', 'Java', 'ANTLR4']
+      },
+      {
+        label: 'App Método de la Secante',
+        icon: 'i-lucide-calculator',
+        description: 'Aplicación web interactiva para el cálculo y visualización paso a paso de raíces numéricas mediante el método de la secante.',
+        image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/CralpCode/AppMetodoSecante',
+        technologies: ['React', 'TypeScript', 'Vite'],
+        categories: ['Relevantes', 'Frontend', 'React', 'TypeScript', 'Vite', 'Universidad']
+      },
+      {
+        label: 'Portafolio CralpCode (Nuxt 4 + Cloudflare)',
+        icon: 'i-lucide-globe',
+        description: 'Portafolio personal en Nuxt 4, Vue 3 y Tailwind CSS con optimización WebP, CSP endurecida y formulario serverless en Cloudflare Workers + Turnstile.',
+        image: '/images/portafolio1.webp',
+        to: 'https://github.com/CralpCode/WebPersonal',
+        technologies: ['Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare'],
+        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Nuxt', 'Vue', 'TypeScript', 'Tailwind', 'Cloudflare', 'Personal']
+      },
+      {
+        label: 'Plataforma de Estudio Redes 2',
+        icon: 'i-lucide-book-open',
+        description: 'Portal interactivo de estudio de Redes de Computadoras con temario por módulos, diapositivas y ejercicios prácticos en Vue y JavaScript.',
+        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop',
+        to: 'https://github.com/CralpCode/Redes-2-Estudio',
+        technologies: ['Vue', 'JavaScript', 'HTML', 'CSS'],
+        categories: ['Frontend', 'Vue', 'JavaScript', 'Universidad']
+      }
+    ]
+  },
+  {
     date: '2025',
     title: 'Fullstack & Arquitectura Moderna',
     icon: 'i-lucide-layers',

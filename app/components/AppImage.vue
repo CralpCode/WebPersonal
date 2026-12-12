@@ -17,9 +17,9 @@ const isLoading = ref(true)
 const hasError = ref(false)
 
 function checkLoaded() {
-  if (imgRef.value && imgRef.value.complete) {
+  if (imgRef.value && imgRef.value.complete && imgRef.value.naturalWidth > 0) {
     isLoading.value = false
-    hasError.value = imgRef.value.naturalWidth === 0
+    hasError.value = false
   }
 }
 

@@ -46,24 +46,6 @@ const timelineItems: TimelineItem[] = [
         categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL', 'Docker', 'Nginx']
       },
       {
-        label: 'Sistema de Gestión de Restaurante (En Grupo)',
-        icon: 'i-lucide-utensils',
-        description: 'Monorepo Angular 21 (admin y operación: salón, comandas y caja) integrado con API REST en Spring Boot, PostgreSQL, JWT, RBAC, Flyway, SMTP y Swagger/OpenAPI.',
-        image: '/images/Restaurante2026.webp',
-        to: 'https://github.com/Proyecto1ayd12026/Backend_Proyecto1ayd1',
-        technologies: ['Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'Java', 'SpringBoot', 'PostgreSQL']
-      },
-      {
-        label: 'Sistema de Gimnasio AyD1 (En Grupo)',
-        icon: 'i-lucide-heart-pulse',
-        description: 'Aplicación Fullstack en equipo para administración de gimnasio desarrollada con backend en NestJS + TypeScript y frontend en Angular 21.',
-        image: '/images/GymAyD1_2026.webp',
-        to: 'https://github.com/practica1AyD12026/backend_PracticaAYD1',
-        technologies: ['Angular', 'TypeScript', 'NestJS', 'NodeJS'],
-        categories: ['Relevantes', 'Fullstack', 'Frontend', 'Backend', 'Universidad', 'Angular', 'TypeScript', 'NestJS', 'NodeJS']
-      },
-      {
         label: 'Sistema de Gestión para Gimnasios (Teo 1)',
         icon: 'i-lucide-dumbbell',
         description: 'Plataforma multisucursal Fullstack: Angular 21 con Signals, API REST en Java 21 + Spring Boot, MariaDB 11, Nginx y Docker en AWS EC2.',

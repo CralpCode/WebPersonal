@@ -1,70 +1,45 @@
-import sharp from 'sharp';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import sharp from 'sharp'
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-// --- CONFIGURACIÓN ---
-const MAX_WIDTH = 800;
-const QUALITY = 80;
-const TARGET_DIRS = ['public/screens', 'public/images'];
-// ---------------------
+const MAX_WIDTH = 800
+const QUALITY = 80
+const TARGET_DIRS = ['public/images']
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 async function processImages() {
-    console.log('🚀 Iniciando optimización INTELIGENTE...\n');
+  console.log('Iniciando optimización a WebP...\n')
 
-    for (const dir of TARGET_DIRS) {
-        const fullDir = path.join(__dirname, dir);
-        if (!fs.existsSync(fullDir)) continue;
+  for (const dir of TARGET_DIRS) {
+    const fullDir = path.join(__dirname, dir)
+    if (!fs.existsSync(fullDir)) continue
 
-        const files = fs.readdirSync(fullDir);
+    const files = fs.readdirSync(fullDir)
 
-        for (const file of files) {
-            if (file.match(/\.(jpg|jpeg|png|webp)$/i)) {
-                const filePath = path.join(fullDir, file);
+    for (const file of files) {
+      if (!/\.(jpg|jpeg|png)$/i.test(file)) continue
 
-                // 1. Obtener datos originales
-                const originalStats = fs.statSync(filePath);
-                const originalSize = originalStats.size;
+      const filePath = path.join(fullDir, file)
+      const outPath = filePath.replace(/\.(jpg|jpeg|png)$/i, '.webp')
+      const originalSize = fs.statSync(filePath).size
 
-                const image = sharp(filePath);
-                const metadata = await image.metadata();
+      const base = sharp(filePath).resize({ width: MAX_WIDTH, withoutEnlargement: true })
+      const lossy = await base.clone().webp({ quality: QUALITY, effort: 6 }).toBuffer()
+      const lossless = await base.clone().webp({ lossless: true, effort: 6 }).toBuffer()
+      const best = lossless.length < lossy.length ? lossless : lossy
 
-                // Solo procesar si es gigante
-                if (metadata.width > MAX_WIDTH) {
-                    let pipeline = image.resize(MAX_WIDTH);
+      fs.writeFileSync(outPath, best)
+      fs.unlinkSync(filePath)
 
-                    // 2. Aplicar compresión agresiva según formato
-                    if (metadata.format === 'jpeg' || metadata.format === 'jpg') {
-                        pipeline = pipeline.jpeg({ quality: QUALITY, mozjpeg: true });
-                    } else if (metadata.format === 'png') {
-                        // EL TRUCO: palette: true reduce a 8-bits (estilo TinyPNG)
-                        pipeline = pipeline.png({
-                            quality: QUALITY,
-                            compressionLevel: 9,
-                            palette: true
-                        });
-                    } else if (metadata.format === 'webp') {
-                        pipeline = pipeline.webp({ quality: QUALITY });
-                    }
-
-                    const buffer = await pipeline.toBuffer();
-
-                    // 3. EL SEGURO DE VIDA: ¿Es realmente más ligero?
-                    if (buffer.length < originalSize) {
-                        fs.writeFileSync(filePath, buffer);
-                        const ahorro = ((originalSize - buffer.length) / 1024).toFixed(2);
-                        console.log(`✅ Optimizado: ${file} (-${ahorro} KB)`);
-                    } else {
-                        console.log(`⚠️  Omitido: ${file} (El original ya estaba optimizado)`);
-                    }
-                }
-            }
-        }
+      const diffKb = ((originalSize - best.length) / 1024).toFixed(2)
+      console.log(`Optimizado: ${file} -> ${path.basename(outPath)} (${diffKb} KB ahorrados)`)
     }
-    console.log('\n✨ Proceso terminado.');
+  }
+
+  console.log('\nProceso terminado.')
 }
 
-processImages().catch(console.error);
+processImages().catch(console.error)

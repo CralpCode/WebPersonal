@@ -12,25 +12,25 @@
     "generate": "nuxt generate"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.74",
-    "@iconify-json/simple-icons": "^1.2.59",
-    "@nuxt/image": "^2.0.0",
-    "@nuxt/ui": "^4.2.1",
-    "@vueuse/components": "^14.1.0",
-    "@vueuse/core": "^14.1.0",
+    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/simple-icons": "^1.2.106",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.13.2",
+    "@vueuse/components": "^14.4.0",
+    "@vueuse/core": "^14.4.0",
     "@vueuse/motion": "^3.0.3",
-    "nuxt": "^4.2.2"
+    "nuxt": "^4.7.1"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.10.0",
-    "@nuxtjs/sitemap": "^7.5.2",
-    "eslint": "^9.39.1",
+    "@nuxt/eslint": "^1.17.0",
+    "@nuxtjs/sitemap": "^7.6.2",
+    "eslint": "^9.39.5",
     "nuxt-svgo": "^4.2.6",
     "sharp": "^0.34.5",
-    "svgo": "^4.0.0",
+    "svgo": "^4.1.0",
     "typescript": "^5.9.3",
     "vite-plugin-image-optimizer": "^2.0.3",
-    "vue-tsc": "^3.1.5"
+    "vue-tsc": "^3.4.1"
   },
   "pnpm": {
     "ignoredBuiltDependencies": [

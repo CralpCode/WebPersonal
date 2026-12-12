@@ -52,7 +52,6 @@ const items = computed<NavigationMenuItem[]>(() => [
 <template>
   <UHeader
     v-model:open="mobileMenuOpen"
-    :links="items"
     :toggle="{
       color: 'primary',
       variant: 'subtle',
@@ -74,15 +73,13 @@ const items = computed<NavigationMenuItem[]>(() => [
     <template #right>
       <UColorModeButton />
 
-      <UTooltip
-        text="Open on GitHub"
-        :kbds="['meta', 'G']"
-      >
+      <UTooltip text="Abrir en GitHub">
         <UButton
           color="primary"
           variant="ghost"
           to="https://github.com/CralpCode"
           target="_blank"
+          rel="noopener noreferrer"
           icon="i-simple-icons-github"
           aria-label="GitHub"
         />

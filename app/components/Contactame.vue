@@ -1,10 +1,25 @@
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui'
 
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: Record<string, unknown>) => string
+      reset: (widgetId?: string) => void
+      remove: (widgetId?: string) => void
+    }
+  }
+}
+
+const config = useRuntimeConfig()
 const toast = useToast()
 const loading = ref(false)
-
 const cooldownTime = ref(0)
+const turnstileToken = ref('')
+const turnstileContainer = ref<HTMLElement | null>(null)
+
+let cooldownInterval: ReturnType<typeof setInterval> | null = null
+let turnstileWidgetId: string | null = null
 
 const state = reactive({
   name: undefined as string | undefined,
@@ -16,37 +31,101 @@ const state = reactive({
 
 type Schema = typeof state
 
+function renderTurnstile() {
+  if (!turnstileContainer.value || !window.turnstile || turnstileWidgetId) return
+
+  turnstileWidgetId = window.turnstile.render(turnstileContainer.value, {
+    'sitekey': config.public.turnstileSiteKey,
+    'action': 'contact',
+    'theme': 'auto',
+    'callback': (token: string) => {
+      turnstileToken.value = token
+    },
+    'expired-callback': () => {
+      turnstileToken.value = ''
+    },
+    'error-callback': () => {
+      turnstileToken.value = ''
+    }
+  })
+}
+
+function loadTurnstileScript() {
+  if (window.turnstile) {
+    renderTurnstile()
+    return
+  }
+
+  const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile-script]')
+  if (existing) {
+    existing.addEventListener('load', renderTurnstile, { once: true })
+    return
+  }
+
+  const script = document.createElement('script')
+  script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  script.async = true
+  script.defer = true
+  script.dataset.turnstileScript = 'true'
+  script.addEventListener('load', renderTurnstile, { once: true })
+  document.head.appendChild(script)
+}
+
+onMounted(() => {
+  loadTurnstileScript()
+})
+
+onUnmounted(() => {
+  if (cooldownInterval) {
+    clearInterval(cooldownInterval)
+  }
+  if (turnstileWidgetId && window.turnstile) {
+    window.turnstile.remove(turnstileWidgetId)
+    turnstileWidgetId = null
+  }
+})
+
 function validate(state: Partial<Schema>): FormError[] {
-  const errors = []
-  if (!state.name) errors.push({ name: 'name', message: 'El nombre es obligatorio' })
-  if (!state.email) {
+  const errors: FormError[] = []
+  const name = state.name?.trim()
+  const email = state.email?.trim()
+  const message = state.message?.trim()
+
+  if (!name) errors.push({ name: 'name', message: 'El nombre es obligatorio' })
+  else if (name.length > 100) errors.push({ name: 'name', message: 'El nombre es demasiado largo' })
+
+  if (!email) {
     errors.push({ name: 'email', message: 'El email es obligatorio' })
-  } else if (!/^\S+@\S+\.\S+$/.test(state.email)) {
+  } else if (!/^\S+@\S+\.\S+$/.test(email)) {
     errors.push({ name: 'email', message: 'Introduce un email válido' })
   }
-  if (!state.message) errors.push({ name: 'message', message: 'Por favor escribe un mensaje' })
-  else if (state.message.length < 10) errors.push({ name: 'message', message: 'El mensaje es muy corto' })
+
+  if (!message) errors.push({ name: 'message', message: 'Por favor escribe un mensaje' })
+  else if (message.length < 10) errors.push({ name: 'message', message: 'El mensaje es muy corto' })
+  else if (message.length > 2000) errors.push({ name: 'message', message: 'El mensaje supera el límite de 2000 caracteres' })
 
   return errors
 }
 
 function startCooldown() {
   cooldownTime.value = 30
-  const interval = setInterval(() => {
+  if (cooldownInterval) clearInterval(cooldownInterval)
+  cooldownInterval = setInterval(() => {
     cooldownTime.value--
-    if (cooldownTime.value <= 0) {
-      clearInterval(interval)
+    if (cooldownTime.value <= 0 && cooldownInterval) {
+      clearInterval(cooldownInterval)
+      cooldownInterval = null
     }
   }, 1000)
 }
 
-async function onSubmit(event: FormSubmitEvent<Schema>) {
+async function onSubmit(_event: FormSubmitEvent<Schema>) {
   if (cooldownTime.value > 0) {
     toast.add({
       title: 'Espera un momento',
       description: `Por favor espera ${cooldownTime.value} segundos antes de enviar otro mensaje.`,
       color: 'warning',
-      icon: 'i-heroicons-clock'
+      icon: 'i-lucide-clock'
     })
     return
   }
@@ -55,16 +134,28 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     return
   }
 
+  if (!turnstileToken.value) {
+    toast.add({
+      title: 'Verificación requerida',
+      description: 'Completa la verificación de seguridad antes de enviar el mensaje.',
+      color: 'warning',
+      icon: 'i-lucide-alert-circle'
+    })
+    return
+  }
+
   loading.value = true
 
   try {
-    await $fetch('https://formspree.io/f/xaqnaedl', {
+    await $fetch(config.public.contactApiUrl, {
       method: 'POST',
       body: {
-        name: state.name,
-        email: state.email,
-        subject: state.subject,
-        message: state.message
+        'name': state.name?.trim(),
+        'email': state.email?.trim(),
+        'subject': state.subject?.trim(),
+        'message': state.message?.trim(),
+        '_gotcha': state._gotcha,
+        'cf-turnstile-response': turnstileToken.value
       },
       headers: {
         Accept: 'application/json'
@@ -75,7 +166,7 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       title: '¡Mensaje enviado!',
       description: 'Me pondré en contacto contigo pronto.',
       color: 'primary',
-      icon: 'i-heroicons-check-circle'
+      icon: 'i-lucide-check-circle'
     })
 
     state.name = undefined
@@ -85,23 +176,28 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     state._gotcha = ''
 
     startCooldown()
-  } catch (error) {
+  } catch (err: unknown) {
+    const serverMessage = (err as { data?: { error?: string } })?.data?.error
     toast.add({
       title: 'Error',
-      description: 'Hubo un problema al enviar el mensaje. Inténtalo más tarde.',
+      description: serverMessage || 'Hubo un problema al enviar el mensaje. Inténtalo más tarde.',
       color: 'error',
-      icon: 'i-heroicons-exclamation-circle'
+      icon: 'i-lucide-alert-circle'
     })
   } finally {
     loading.value = false
+    turnstileToken.value = ''
+    if (turnstileWidgetId && window.turnstile) {
+      window.turnstile.reset(turnstileWidgetId)
+    }
   }
 }
 </script>
 
 <template>
-  <div class="w-11/12 sm:w-11/12 md:w-11/12 lg:w-6xl xl:w-6xl h-full mx-auto py-10">
+  <div class="w-full max-w-6xl mx-auto py-10 px-4">
     <h2
-      class="text-3xl font-bold mb-6 text-center bg-clip-text text-transparent bg-linear-to-r from-green-500 to-teal-600"
+      class="text-3xl md:text-5xl font-extrabold mb-8 text-center bg-clip-text text-transparent bg-linear-to-r from-green-500 to-teal-600"
     >
       Contáctame
     </h2>
@@ -111,11 +207,9 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
       description=""
       icon=""
       spotlight
-      class="w-full h-3/5 rounded-3xl xl:rounded-3xl lg:rounded-3xl md:rounded-2xl sm:rounded-none!"
+      class="w-full rounded-2xl md:rounded-3xl"
     >
-      <div
-        class="flex items-center justify-center align-center pt-20 pb-20 md:pb-5 md:pt-5 xs:pb-10 xs:pt-10 lg:pb-20 lg:pt-20"
-      >
+      <div class="flex items-center justify-center py-8 md:py-16 px-2">
         <UForm
           :validate="validate"
           :state="state"
@@ -182,6 +276,12 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
               class="w-full"
             />
           </UFormField>
+
+          <ClientOnly>
+            <div class="flex justify-center pt-1">
+              <div ref="turnstileContainer" />
+            </div>
+          </ClientOnly>
 
           <div class="pt-2">
             <UButton

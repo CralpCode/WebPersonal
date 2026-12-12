@@ -1,0 +1,38 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "contact-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-11",
+  "workers_dev": false,
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "cralpcode.me/api/contact",
+      "zone_name": "cralpcode.me"
+    },
+    {
+      "pattern": "www.cralpcode.me/api/contact",
+      "zone_name": "cralpcode.me"
+    }
+  ],
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "cralpcode.me,www.cralpcode.me",
+    "FROM_EMAIL": "contacto@cralpcode.me",
+    "TO_EMAIL": "1.carlosraullopez@gmail.com"
+  },
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "1.carlosraullopez@gmail.com"
+    }
+  ]
+}

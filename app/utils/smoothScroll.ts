@@ -1,9 +1,9 @@
-export default function (id: string, duration: number = 1500) {
-  const target = document.querySelector(id || 'inicio')
+export default function (id: string, duration: number = 1000) {
+  const target = document.querySelector(id || '#inicio')
   if (!target) return
 
-  const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - 100
-  const startPosition = window.pageYOffset
+  const targetPosition = target.getBoundingClientRect().top + window.scrollY - 100
+  const startPosition = window.scrollY
   const distance = targetPosition - startPosition
   let startTime: number | null = null
 
